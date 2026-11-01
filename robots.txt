@@ -1,5 +1,7 @@
 # Everything on this site is public.
 User-agent: *
 Allow: /
+# keep the transparent divider owl out of Google's result thumbnail
+Disallow: /images/logo/owl.png
 
 Sitemap: https://nhannhuthung.github.io/sitemap.xml

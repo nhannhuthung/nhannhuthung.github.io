@@ -69,10 +69,15 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 # robots.txt: allow everything, and point crawlers at the sitemap. Nothing
 # here is private, and a stray Disallow would also hide the verification
 # file and the favicon - which would quietly break both.
+# The one exception is owl.png, the transparent divider on the home page:
+# being the largest image there, Google used it as the result's thumbnail.
+# Blocking it leaves og:image (the beige-and-green icon.png) as the choice.
 $robots = @"
 # Everything on this site is public.
 User-agent: *
 Allow: /
+# keep the transparent divider owl out of Google's result thumbnail
+Disallow: /images/logo/owl.png
 
 Sitemap: $site/sitemap.xml
 "@

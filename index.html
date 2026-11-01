@@ -10,7 +10,11 @@
     <meta property="og:site_name" content="Nhan Nhựt Hưng - Howl Nhan">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nhannhuthung.github.io/">
-    <meta property="og:image" content="https://nhannhuthung.github.io/images/logo/icon-192.png">
+    <!-- the full-size beige-and-green logo: Google prefers a large image for the
+         picture beside a result, and passed over the 192px copy for owl.png -->
+    <meta property="og:image" content="https://nhannhuthung.github.io/images/logo/icon.png">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1080">
     <meta property="og:description" content="Nhan Nhựt Hưng - Howl Nhan">
     <meta name="description" content="Nhan Nhựt Hưng - Howl Nhan">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,7 +44,7 @@
             "Howl Nhan", "Nhan Nhut Hung", "Nhựt Hưng Nhan", "Nhut Hung Nhan", "Hưng Nhựt Nhan", "Hung Nhut Nhan", "Nhựt Hưng", "Harry Nhan", "H Nhan", "nhannhuthung"
           ],
           "url": "https://nhannhuthung.github.io/",
-          "image": "https://nhannhuthung.github.io/images/logo/icon-192.png",
+          "image": "https://nhannhuthung.github.io/images/logo/icon.png",
           "description": "Collector of banknotes and coins from around the world.",
           "sameAs": [
             "https://www.facebook.com/nhannhuthung",
@@ -69,7 +73,11 @@
 <body>
     <div class="preloader"></div>
     <canvas id="particles"></canvas>
-    <div class="menu-box">
+    <!-- data-nosnippet: Google may not quote this text under the result, so it
+         uses the short meta description instead of the scattered HOWL letters
+         and menu words. The text still counts for search; it is just never
+         shown as the snippet. -->
+    <div class="menu-box" data-nosnippet>
         <div class="content-container">
             <h1 class="sr-only">Nhan Nhựt Hưng - Howl Nhan</h1>
 
