@@ -52,6 +52,7 @@ slideshowInfo.push(
             en: issuer.en, 
             vi: issuer.vi 
         },
+        year: "2015",
         type: { 
             en: standInType.en, 
             vi: standInType.vi 
