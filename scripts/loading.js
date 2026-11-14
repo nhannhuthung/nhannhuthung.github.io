@@ -23,16 +23,21 @@ document.addEventListener('DOMContentLoaded', function() {
     document.documentElement.style.overflow = 'hidden';
 });
 
-window.addEventListener("load", function(){
-    if (loader) {
-        loader.style.display = "none";
-        
-        // Re-enable scrolling and interactions
-        document.body.classList.remove('loading');
-        document.body.style.overflow = '';
-        document.documentElement.style.overflow = '';
-    }
-});
+// Hides the loading screen. By default that happens once everything, images
+// included, has loaded. A page can call hidePreloader() sooner: the country
+// pages do once their list is built, so a slow connection shows the notes
+// right away and the photos fill in as they arrive.
+function hidePreloader() {
+    if (!loader || loader.style.display === "none") return;
+    loader.style.display = "none";
+
+    // Re-enable scrolling and interactions
+    document.body.classList.remove('loading');
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+}
+
+window.addEventListener("load", hidePreloader);
 
 // Prevent scrolling during load
 window.addEventListener('scroll', function(e) {

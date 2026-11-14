@@ -4,9 +4,15 @@
 #     Windows:      powershell -ExecutionPolicy Bypass -File tools\generate-collection-value.ps1
 #     Ubuntu/macOS: pwsh -File tools/generate-collection-value.ps1
 #
-# It sums the FACE VALUE of every banknote whose `type` starts with "Circulating",
-# grouped by ISO currency code. The web page converts those amounts to USD using
-# live rates; the rates captured here are only a fallback for when that fetch fails.
+# It sums the FACE VALUE of the banknotes, grouped by ISO currency code.
+# A note counts unless:
+#   - its type is a Fantasy note (never had a face value),
+#   - its type starts with "Non-circulating", or
+#   - its info has `demonetized: true` (no longer legal tender).
+# So circulating and commemorative notes count, and `demonetized: true` is for
+# one of those that has lost its face value.
+# The web page converts those amounts to USD using live rates; the rates
+# captured here are only a fallback for when that fetch fails.
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -17,7 +23,7 @@ $outFile = Join-Path (Join-Path $repo 'scripts') 'collection-value.js'
 $currencyByCountry = @{
     'australia' = 'AUD'; 'bangladesh' = 'BDT'; 'bhutan' = 'BTN'; 'brazil' = 'BRL'
     'cambodia' = 'KHR'; 'canada' = 'CAD'; 'china' = 'CNY'; 'colombia' = 'COP'
-    'costa-rica' = 'CRC'; 'dominican-republic' = 'DOP'; 'drc' = 'CDF'; 'egypt' = 'EGP'
+    'costa-rica' = 'CRC'; 'djibouti' = 'DJF'; 'dominican-republic' = 'DOP'; 'drc' = 'CDF'; 'egypt' = 'EGP'
     'england' = 'GBP'; 'ethiopia' = 'ETB'; 'eu' = 'EUR'; 'ghana' = 'GHS'
     'guinea' = 'GNF'; 'honduras' = 'HNL'; 'hong-kong' = 'HKD'; 'india' = 'INR'
     'indonesia' = 'IDR'; 'iran' = 'IRR'; 'israel' = 'ILS'; 'japan' = 'JPY'
@@ -60,27 +66,35 @@ $titleRe    = [regex]'title:\s*currencyInfo\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*
 $typeDeclRe = [regex]'const\s+(\w+)\s*=\s*\{\s*en:\s*"([^"]*Banknote[^"]*)"'
 $inlineRe   = [regex]'type:\s*\{\s*en:\s*"([^"]*)"'
 
+# `demonetized: true` on a line that is not commented out
+$demonetizedRe = [regex]'(?m)^[^/\r\n]*\bdemonetized\s*:\s*true\b'
+
 $amounts   = @{}   # ISO -> summed face value
 $noteCounts = @{}  # ISO -> number of notes
 $skipped   = @()
 $warnings  = @()
+$demonetized = @{} # country -> how many notes are marked demonetized
+$fantasyCount = 0
+$nonCirculatingCount = 0
 $totalNotes = 0
 $regionCount = 0   # one data/*.js file per region (1:1 with collection/*.html)
 
 foreach ($f in Get-ChildItem (Join-Path $dataDir '*.js')) {
     $country = $f.BaseName
     $regionCount++
-    $c = Get-Content $f.FullName -Raw
+    $c = Get-Content $f.FullName -Raw -Encoding UTF8
 
     $typeMap = @{}
     foreach ($d in $typeDeclRe.Matches($c)) { $typeMap[$d.Groups[1].Value] = $d.Groups[2].Value }
 
-    $titles = @($titleRe.Matches($c))
-    for ($i = 0; $i -lt $titles.Count; $i++) {
-        $m     = $titles[$i]
-        $start = $m.Index
-        $end   = if ($i + 1 -lt $titles.Count) { $titles[$i + 1].Index } else { $c.Length }
-        $chunk = $c.Substring($start, $end - $start)
+    # one chunk per note: from its "slideshowInfo.push(" to the next one, so
+    # fields like `demonetized` are found wherever they sit in the note's info
+    $starts = @([regex]::Matches($c, 'slideshowInfo\.push\(') | ForEach-Object { $_.Index })
+    for ($i = 0; $i -lt $starts.Count; $i++) {
+        $end   = if ($i + 1 -lt $starts.Count) { $starts[$i + 1] } else { $c.Length }
+        $chunk = $c.Substring($starts[$i], $end - $starts[$i])
+        $m     = $titleRe.Match($chunk)
+        if (-not $m.Success) { $warnings += "$country : note $($i + 1) has no currencyInfo(...) title"; continue }
 
         # resolve this entry's type string
         $typeStr = $null; $best = [int]::MaxValue
@@ -95,7 +109,9 @@ foreach ($f in Get-ChildItem (Join-Path $dataDir '*.js')) {
         if (-not $typeStr) { $warnings += "$country : could not resolve type for '$($m.Groups[1].Value) $($m.Groups[3].Value)'"; continue }
 
         $totalNotes++
-        if (-not $typeStr.StartsWith('Circulating')) { continue }
+        if ($typeStr -match 'Fantasy') { $fantasyCount++; continue }
+        if ($typeStr -like 'Non-circulating*') { $nonCirculatingCount++; continue }
+        if ($demonetizedRe.IsMatch($chunk)) { $demonetized[$country] = 1 + [int]$demonetized[$country]; continue }
 
         $unit  = $m.Groups[3].Value.Trim()
         $denom = Parse-Denom $m.Groups[1].Value
@@ -112,7 +128,8 @@ foreach ($f in Get-ChildItem (Join-Path $dataDir '*.js')) {
     }
 }
 
-$circulatingNotes = ($noteCounts.Values | Measure-Object -Sum).Sum
+$countedNotes = ($noteCounts.Values | Measure-Object -Sum).Sum
+$demonetizedNotes = ($demonetized.Values | Measure-Object -Sum).Sum
 
 # ---- capture today's rates as an offline fallback -------------------------
 $fallback = @{}
@@ -135,12 +152,15 @@ $unpriced = @($amounts.Keys | Where-Object { -not $fallback.ContainsKey($_) } | 
 # ---- write the generated file --------------------------------------------
 $sb = [System.Text.StringBuilder]::new()
 [void]$sb.AppendLine('// AUTO-GENERATED by tools/generate-collection-value.ps1 - do not edit by hand.')
-[void]$sb.AppendLine("// Face value of every 'Circulating' banknote, grouped by ISO currency code.")
+[void]$sb.AppendLine("// Face value of the banknotes that count (not Fantasy, not Non-circulating, not marked demonetized), grouped by ISO currency code.")
 [void]$sb.AppendLine("// Regenerate after adding banknotes:  powershell -ExecutionPolicy Bypass -File tools\generate-collection-value.ps1")
 [void]$sb.AppendLine('const collectionValue = {')
 [void]$sb.AppendLine("    generated: `"$((Get-Date).ToString('yyyy-MM-dd'))`",")
-[void]$sb.AppendLine("    noteCount: $circulatingNotes,")
-[void]$sb.AppendLine("    totalNotes: $totalNotes,   // every banknote in the collection, circulating or not")
+[void]$sb.AppendLine("    noteCount: $countedNotes,   // notes counted at face value")
+[void]$sb.AppendLine("    totalNotes: $totalNotes,   // every banknote in the collection")
+[void]$sb.AppendLine("    nonCirculatingCount: $nonCirculatingCount,")
+[void]$sb.AppendLine("    demonetizedCount: $demonetizedNotes,   // marked demonetized: true")
+[void]$sb.AppendLine("    fantasyCount: $fantasyCount,")
 [void]$sb.AppendLine("    regionCount: $regionCount,   // one data/*.js file per region")
 [void]$sb.AppendLine('    // total face value held, per currency')
 [void]$sb.AppendLine('    amounts: {')
@@ -149,7 +169,7 @@ foreach ($k in ($amounts.Keys | Sort-Object)) {
     [void]$sb.AppendLine("        $k`: $($val.ToString([Globalization.CultureInfo]::InvariantCulture)),")
 }
 [void]$sb.AppendLine('    },')
-[void]$sb.AppendLine('    // how many circulating notes make up each currency total')
+[void]$sb.AppendLine('    // how many notes make up each currency total')
 [void]$sb.AppendLine('    notes: {')
 foreach ($k in ($noteCounts.Keys | Sort-Object)) { [void]$sb.AppendLine("        $k`: $($noteCounts[$k]),") }
 [void]$sb.AppendLine('    },')
@@ -166,8 +186,14 @@ Set-Content -Path $outFile -Value $sb.ToString() -Encoding utf8
 # ---- report ---------------------------------------------------------------
 ""
 "Parsed $totalNotes banknote entries across $regionCount regions."
-"Circulating notes counted: $circulatingNotes across $($amounts.Count) currencies."
+"Counted at face value: $countedNotes notes across $($amounts.Count) currencies."
+"Not counted: $nonCirculatingCount non-circulating, $demonetizedNotes demonetized, $fantasyCount fantasy."
 "Wrote: $outFile"
+if ($demonetized.Count) {
+    ""
+    "Marked demonetized: true:"
+    $demonetized.Keys | Sort-Object | ForEach-Object { "  {0} ({1})" -f $_, $demonetized[$_] }
+}
 if ($unpriced.Count) {
     ""
     "No exchange rate available for: $($unpriced -join ', ')"

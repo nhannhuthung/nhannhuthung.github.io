@@ -227,6 +227,20 @@ function noteFigures(info) {
     return info.figure ? [info.figure] : [];
 }
 
+// A reduced copy of a photo, made by tools/generate-thumbnails.ps1:
+// "small" for the row thumbnails, "medium" for an open sleeve. The original is
+// only downloaded by the full-window viewer. Every <img> keeps the original in
+// data-original and falls back to it if the copy is missing (see initNotes).
+function notePhoto(src, size) {
+    return src.replace("/images/collection/", `/images/collection-${size}/`);
+}
+
+function useOriginalPhoto(img) {
+    if (!img.dataset.original || img.dataset.fellBack) return;   // only once
+    img.dataset.fellBack = "1";
+    img.src = img.dataset.original;
+}
+
 function noteRowHTML(n) {
     const t = fixed_trans[currentLang];
     const info = slideshowInfo[n] || {};
@@ -237,7 +251,7 @@ function noteRowHTML(n) {
     const isOpen = openNotes.has(n);
 
     const minis = pics.slice(0, 2).map((pic, i) => `
-        <span class="note-mini"><img src="${pic.src}" alt="" loading="lazy">${
+        <span class="note-mini"><img src="${notePhoto(pic.src, "small")}" data-original="${pic.src}" alt="" loading="lazy" decoding="async">${
             i === 1 && pics.length > 2 ? `<span class="note-more">+${pics.length - 2}</span>` : ""
         }</span>`).join("");
 
@@ -245,7 +259,7 @@ function noteRowHTML(n) {
         <figure>
             <div class="sleeve-mat">
                 <button type="button" class="sleeve-open" data-i="${i}" aria-label="${t.view_larger}: ${noteAttr(pic.description)}">
-                    <img src="${pic.src}" alt="${noteAttr(pic.alt)}" loading="lazy">
+                    <img src="${notePhoto(pic.src, "medium")}" data-original="${pic.src}" alt="${noteAttr(pic.alt)}" loading="lazy" decoding="async">
                 </button>
             </div>
             <figcaption class="sleeve-side">${noteText(pic.description)}${
@@ -333,6 +347,7 @@ function setNoteView(view) {
 let viewerNote = null;      // banknote number on show, null when closed
 let viewerIndex = 0;        // which of its photos
 let viewerReturnFocus = null;
+let viewerPhotoToken = 0;   // which photo the viewer is loading, so a late download can't replace a newer one
 
 function buildNoteViewer() {
     const viewer = document.createElement("div");
@@ -354,6 +369,8 @@ function buildNoteViewer() {
         </div>
         <p class="viewer-caption" id="viewer-caption"></p>`;
     document.body.appendChild(viewer);
+    // no medium copy yet: show the original instead
+    document.getElementById("viewer-img").addEventListener("error", event => useOriginalPhoto(event.target));
 
     document.getElementById("viewer-close").addEventListener("click", closeNoteViewer);
     document.getElementById("viewer-prev").addEventListener("click", () => stepNoteViewer(-1));
@@ -402,9 +419,20 @@ function showNoteViewerPhoto() {
     const pic = pics[viewerIndex];
     const figures = noteFigures(info);
 
+    // Show the medium copy at once (the open sleeve has usually loaded it
+    // already), then swap in the full-size original once it has downloaded.
     const img = document.getElementById("viewer-img");
-    img.src = pic.src;
+    const shown = ++viewerPhotoToken;
+    img.dataset.original = pic.src;
+    delete img.dataset.fellBack;
+    img.src = notePhoto(pic.src, "medium");
     img.alt = noteText(pic.alt);
+    const full = new Image();
+    full.onload = () => {
+        // only if the viewer is still showing this photo
+        if (shown === viewerPhotoToken && viewerNote !== null) img.src = pic.src;
+    };
+    full.src = pic.src;
 
     document.getElementById("viewer-title").innerHTML =
         `${noteText(info.title)}<span class="viewer-count">#${viewerNote} · ${viewerIndex + 1} / ${pics.length}</span>`;
@@ -467,9 +495,13 @@ function initNotes() {
 
     buildNoteViewer();
 
-    // load events don't bubble, so listen while they travel down (capture)
+    // load and error events don't bubble, so listen while they travel down (capture)
     list.addEventListener("load", event => {
         if (event.target.tagName === "IMG") markNoteMini(event.target);
+    }, true);
+    // a reduced copy that doesn't exist yet: show the original instead
+    list.addEventListener("error", event => {
+        if (event.target.tagName === "IMG") useOriginalPhoto(event.target);
     }, true);
 
     list.addEventListener("click", event => {
@@ -671,6 +703,9 @@ document.addEventListener("DOMContentLoaded", function () {
     createNavigationButtons();
     initNotes();
     initCountrySwipe();
+    // the list is ready: show the page now instead of waiting for every photo
+    // (scripts/loading.js would otherwise wait for the browser's load event)
+    if (typeof hidePreloader === "function") hidePreloader();
 
     const mainContent = document.getElementById('main-to-top');
     const backToTopButton = document.getElementById('back-to-top');

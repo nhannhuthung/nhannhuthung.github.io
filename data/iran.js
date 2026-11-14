@@ -25,46 +25,12 @@ const standInType = { en: "Circulating Standard Banknote", vi: "Tiền Tiêu Chu
 //#endregion
 
 // Page order, newest first. "|" draws a solid line between banknotes, ":" a dashed one.
-const layout = "5 | 4 3 2 1";
+const layout = "6 | 5 | 4 3 | 2 1";
 
 const images = [null];
 const slideshowInfo = [null];
 
-//#region 1 - 5000 rial
-images.push([
-    {
-        src: imagePath("1992-2019/5000-rial", "f"),
-        alt: altInfo("5000", "Rials", "Rial", "Front", "trước"),
-        description: obverse
-    },
-    {
-        src: imagePath("1992-2019/5000-rial", "b"),
-        alt: altInfo("5000", "Rials", "Rial", "Back", "sau"),
-        description: reverse
-    }
-]);
-slideshowInfo.push(
-    {
-        title: currencyInfo("5,000", "5.000", "Rials", "Rial"),
-        issuer: { 
-            en: issuer.en, 
-            vi: issuer.vi 
-        },
-        type: { 
-            en: standInType.en, 
-            vi: standInType.vi 
-        },
-        figure: { 
-            en: "Ruhollah Khomeini ((1900/1902)?-1989)", 
-            vi: "Ruhollah Khomeini ((1900/1902)?-1989)" 
-        },
-        size: "154 \u00D7 75 mm",
-        reference: refLink("P-152b", "http://www.banknote.ws/COLLECTION/countries/ASI/IRN/IRN0152.htm#152-2"),
-    }
-);
-//#endregion
-
-//#region 2 - 10000 rial
+//#region 1 - 10000 rial
 images.push([
     {
         src: imagePath("1992-2019/10000-rial", "f"),
@@ -98,7 +64,7 @@ slideshowInfo.push(
 );
 //#endregion
 
-//#region 3 - 50000 rial
+//#region 2 - 50000 rial
 images.push([
     {
         src: imagePath("1992-2019/50000-rial", "f"),
@@ -132,15 +98,79 @@ slideshowInfo.push(
 );
 //#endregion
 
-//#region 4 - 100000 rial
+//#region 3 - 5000 rial
 images.push([
     {
-        src: imagePath("1992-2019/100000-rial", "f"),
+        src: imagePath("2002-2023/5000-rial", "f"),
+        alt: altInfo("5000", "Rials", "Rial", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2002-2023/5000-rial", "b"),
+        alt: altInfo("5000", "Rials", "Rial", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("5,000", "5.000", "Rials", "Rial"),
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        type: { 
+            en: standInType.en, 
+            vi: standInType.vi 
+        },
+        figure: { 
+            en: "Ruhollah Khomeini ((1900/1902)?-1989)", 
+            vi: "Ruhollah Khomeini ((1900/1902)?-1989)" 
+        },
+        size: "154 \u00D7 75 mm",
+        reference: refLink("P-152b", "http://www.banknote.ws/COLLECTION/countries/ASI/IRN/IRN0152.htm#152-2"),
+    }
+);
+//#endregion
+
+//#region 4 - 500000 rial
+images.push([
+    {
+        src: imagePath("2002-2023/500000-rial", "f"),
+        alt: altInfo("500000", "Rials", "Rial", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2002-2023/500000-rial", "b"),
+        alt: altInfo("500000", "Rials", "Rial", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("500,000", "500.000", "Rials", "Rial"),
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        type: { 
+            en: standInType.en, 
+            vi: standInType.vi 
+        },
+        size: "142 \u00D7 71 mm",
+        reference: refLink("P-154", "http://www.banknote.ws/COLLECTION/countries/ASI/IRN/IRN0154A2.htm"),
+    }
+);
+//#endregion
+
+//#region 5 - 100000 rial
+images.push([
+    {
+        src: imagePath("2009-2021/100000-rial", "f"),
         alt: altInfo("100000", "Rials", "Rial", "Front", "trước"),
         description: obverse
     },
     {
-        src: imagePath("1992-2019/100000-rial", "b"),
+        src: imagePath("2009-2021/100000-rial", "b"),
         alt: altInfo("100000", "Rials", "Rial", "Back", "sau"),
         description: reverse
     }
@@ -166,15 +196,15 @@ slideshowInfo.push(
 );
 //#endregion
 
-//#region 5 - 500000 rial
+//#region 6 - 500000 rial
 images.push([
     {
-        src: imagePath("2014/500000-rial", "f"),
+        src: imagePath("2018-2026/500000-rial", "f"),
         alt: altInfo("500000", "Rials", "Rial", "Front", "trước"),
         description: obverse
     },
     {
-        src: imagePath("2014/500000-rial", "b"),
+        src: imagePath("2018-2026/500000-rial", "b"),
         alt: altInfo("500000", "Rials", "Rial", "Back", "sau"),
         description: reverse
     }
@@ -190,8 +220,8 @@ slideshowInfo.push(
             en: standInType.en, 
             vi: standInType.vi 
         },
-        size: "142 \u00D7 71 mm",
-        reference: refLink("P-154", "http://www.banknote.ws/COLLECTION/countries/ASI/IRN/IRN0154A2.htm"),
+        size: "156 \u00D7 71 mm",
+        reference: refLink("P-W164(1)", "https://banknote.ws/COLLECTION/countries/ASI/IRN/IRNWCBIRI2018-0500000.htm"),
     }
 );
 //#endregion

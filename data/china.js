@@ -24,6 +24,7 @@ const issuer   = { en: "People's Bank Of China", vi: "Ngân Hàng Nhân Dân Tru
 const standInType = { en: "Circulating Standard Banknote", vi: "Tiền Tiêu Chuẩn Còn Đang Lưu Hành" };
 const standOutType = { en: "Non-circulating Standard Banknote", vi: "Tiền Tiêu Chuẩn Đã Từng Lưu Hành" };
 const comInType = { en: "Circulating Commemorative Banknote", vi: "Tiền Kỷ Niệm Còn Đang Lưu Hành" };
+const comType = { en: "Commemorative Banknote", vi: "Tiền Kỷ Niệm" };
 
 const ibnsLink = `<a href="https://www.theibns.org/joomla/index.php?option=com_content&view=article&id=138&Itemid=51" target="_blank" class="custom-link">IBNS</a>`;
 //#endregion
@@ -524,8 +525,8 @@ slideshowInfo.push(
         },
         year: "2022",
         type: {
-            en: comInType.en, 
-            vi: comInType.vi 
+            en: comType.en, 
+            vi: comType.vi 
         },
         size: "70 \u00D7 145 mm",
         reference: refLink("P-W918", "https://banknote.ws/COLLECTION/countries/ASI/CIN/CIN-PR/CINW2022-020-1.htm"),
@@ -559,8 +560,8 @@ slideshowInfo.push(
         },
         year: "2022",
         type: {
-            en: comInType.en, 
-            vi: comInType.vi 
+            en: comType.en, 
+            vi: comType.vi 
         },
         size: "70 \u00D7 145 mm",
         reference: refLink("P-W919", "https://banknote.ws/COLLECTION/countries/ASI/CIN/CIN-PR/CINW2022-020-2.htm"),

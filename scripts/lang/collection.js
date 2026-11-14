@@ -38,17 +38,7 @@ const main_trans = {
 
         highlight: `Highlight`,
         banknote: `Banknote`,
-
-        // Highlight motif captions — edit each to name what's in that square crop (examples below)
-        hl_1: `part of "Portrait of a wife with flowers and fruits"`,
-        hl_2: `a banana tree and a flower tree`,
-        hl_3: `a swallowtail butterfly on a hibiscus flower`,
-        hl_4: `a VIA Rail crossing the Canadian Rockies`,
-        hl_5: `a sunflower with a bee`,
-        hl_6: `a vessel of the First Fleet`,
-        hl_7: `an axolotl`,
-        hl_8: `a yellow-eyed penguin (hoiho)`,
-        hl_9: `Ha Long Bay`,
+        // the banknote highlight's captions are in each theme folder's captions.txt
 
         coin: `Coin`,
         usa_coin: `USA ~ 1881 ~ 1 Dollar`,
@@ -77,17 +67,6 @@ const main_trans = {
         highlight: `Tâm Điểm`,
         banknote: `Tiền Giấy`,
 
-        // Highlight motif captions — edit each to name what's in that square crop
-        hl_1: `một phần của "Chân dung người vợ với hoa và trái cây"`,
-        hl_2: `cây chuối và cây hoa`,
-        hl_3: `bướm phượng đậu trên hoa dâm bụt`,
-        hl_4: `đoàn tàu VIA Rail băng qua dãy Rocky Canada`,
-        hl_5: `hoa hướng dương và con ong`,
-        hl_6: `một con tàu của Hạm Đội Đầu Tiên`,
-        hl_7: `kỳ giông axolotl`,
-        hl_8: `chim cánh cụt mắt vàng (hoiho)`,
-        hl_9: `Vịnh Hạ Long`,
-
         coin: `Tiền Xu`,
         usa_coin: `Mỹ ~ 1881 ~ 1 Đô La`,
         indochina_coin: `Đông Dương ~ 1902 ~ 1 Đồng Vàng`,
@@ -112,8 +91,37 @@ function toggleLanguage() {
     
     updatePageLanguage(currentLang);
 
-    // The region navigator is built from data, so rebuild it in the new language
+    // The region navigator and the highlight are built from data, so rebuild them in the new language
     buildRegionNav();
+    renderHighlight();
+}
+
+/* ---------------------------------------------------------------
+   Banknote highlight: the theme chosen with tools/generate-highlight.ps1.
+   scripts/highlight.js lists its pictures, in order, with an English
+   and a Vietnamese caption for each (from the theme's captions.txt).
+   --------------------------------------------------------------- */
+function renderHighlight() {
+    const box = document.getElementById("highlight-banknote");
+    if (!box || typeof highlightTheme === "undefined") return;
+
+    box.innerHTML = "";
+    highlightTheme.tiles.forEach(tile => {
+        const caption = document.createElement("div");
+        caption.className = "hl-caption";
+        caption.innerHTML = tile[currentLang] || tile.en || "";
+
+        const img = document.createElement("img");
+        img.src = encodeURI(tile.src);
+        img.alt = caption.textContent;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const tileBox = document.createElement("div");
+        tileBox.className = "hl-tile";
+        tileBox.append(img, caption);
+        box.appendChild(tileBox);
+    });
 }
 
 /* ---------------------------------------------------------------
@@ -371,5 +379,6 @@ async function computeCollectionValue() {
 document.addEventListener("DOMContentLoaded", function() {
     updatePageLanguage(currentLang);
     buildRegionNav();
+    renderHighlight();
     computeCollectionValue();
 });

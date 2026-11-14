@@ -23,6 +23,7 @@ const currencyInfo = (denomEng, denomViet, currencyEng, currencyViet) => ({
 const issuer = { en: "Bank Of Korea", vi: "Ngân Hàng Hàn Quốc" };
 const standInType = { en: "Circulating Standard Banknote", vi: "Tiền Tiêu Chuẩn Còn Đang Lưu Hành" };
 const comInType = { en: "Circulating Commemorative Banknote", vi: "Tiền Kỷ Niệm Còn Đang Lưu Hành" }
+const comType = { en: "Commemorative Banknote", vi: "Tiền Kỷ Niệm" }
 
 const ibnsLink = `<a href="https://www.theibns.org/joomla/index.php?option=com_content&view=article&id=138&Itemid=51" target="_blank" class="custom-link">IBNS</a>`;
 //#endregion
@@ -199,8 +200,8 @@ slideshowInfo.push(
         },
         year: "2018",
         type: { 
-            en: standInType.en, 
-            vi: standInType.vi 
+            en: comType.en, 
+            vi: comType.vi 
         },
         size: "140 \u00D7 75 mm",
         reference: refLink("P-58", "https://banknote.ws/COLLECTION/countries/ASI/KOS/KOS0058.htm"),
