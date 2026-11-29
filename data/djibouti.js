@@ -66,7 +66,6 @@ slideshowInfo.push(
             en: `2017\'s top 22 banknotes by ${ibnsLink}`,
             vi: `Top 22 tờ tiền của năm 2017 theo ${ibnsLink}`
         },
-        new: true,
     }
 );
 //#endregion

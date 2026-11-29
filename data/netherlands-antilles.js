@@ -52,7 +52,6 @@ slideshowInfo.push(
         },
         size: "155 \u00D7 66 mm",
         reference: refLink("P-20a", "https://banknote.ws/COLLECTION/countries/AME/NAN/NAN0020.htm"),
-        new: true, 
     }
 );
 //#endregion
@@ -80,7 +79,6 @@ slideshowInfo.push(
         },
         size: "155 \u00D7 66 mm",
         reference: refLink("P-21a", "https://banknote.ws/COLLECTION/countries/AME/NAN/NAN0021.htm"),
-        new: true, 
     }
 );
 //#endregion

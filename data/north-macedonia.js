@@ -57,7 +57,6 @@ slideshowInfo.push(
         },
         size: "140 \u00D7 70 mm",
         reference: refLink("P-14b", "https://banknote.ws/COLLECTION/countries/EUR/MCD/MCD0014.htm#14b"),
-        new: true,
     }
 );
 //#endregion

@@ -63,7 +63,6 @@ slideshowInfo.push(
             en: `2021\'s top 20 banknotes by ${ibnsLink}`,
             vi: `Top 20 tờ tiền của năm 2021 theo ${ibnsLink}`
         },
-        new: true,
     }
 );
 //#endregion

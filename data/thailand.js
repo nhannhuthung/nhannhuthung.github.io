@@ -66,7 +66,6 @@ slideshowInfo.push(
         },
         size: "159 \u00D7 159 mm",
         reference: refLink("P-93", "https://banknote.ws/COLLECTION/countries/ASI/THL/THL0093.htm"),
-        new: true,
     }
 );
 //#endregion
@@ -185,7 +184,6 @@ slideshowInfo.push(
         },
         size: "162 \u00D7 81 mm",
         reference: refLink("P-116", "https://banknote.ws/COLLECTION/countries/ASI/THL/THL0116.htm"),
-        new: true,
     }
 );
 //#endregion
@@ -228,7 +226,6 @@ slideshowInfo.push(
             en: "The most unique banknotes (3 in 1)",
             vi: "Tờ tiền độc nhất (3 trong 1)"
         },
-        new: true,
     }
 );
 //#endregion
@@ -335,7 +332,6 @@ slideshowInfo.push(
         },
         size: "162 \u00D7 80 mm",
         reference: refLink("P-125", "https://banknote.ws/COLLECTION/countries/ASI/THL/THL0125.htm"),
-        new: true,
     }
 );
 //#endregion
@@ -374,7 +370,6 @@ slideshowInfo.push(
         },
         size: "89 \u00D7 162 mm",
         reference: refLink("P-128", "https://banknote.ws/COLLECTION/countries/ASI/THL/THL0128.htm"),
-        new: true,
     }
 );
 //#endregion
