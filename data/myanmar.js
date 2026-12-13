@@ -236,7 +236,6 @@ slideshowInfo.push(
         },
         size: "150 \u00D7 70 mm",
         reference: refLink("P-84", "https://banknote.ws/COLLECTION/countries/ASI/MYA/MYA0084.htm"),
-        new: true
     }
 );
 //#endregion

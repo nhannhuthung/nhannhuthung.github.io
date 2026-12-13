@@ -66,7 +66,6 @@ slideshowInfo.push(
             en: `2015\'s top 20 banknotes by ${ibnsLink}`,
             vi: `Top 20 tờ tiền của năm 2015 theo ${ibnsLink}`
         },
-        new: true
     }
 );
 //#endregion

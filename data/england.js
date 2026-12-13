@@ -68,6 +68,10 @@ slideshowInfo.push(
         ],
         size: "125 \u00D7 65 mm",
         reference: refLink("P-394", "http://www.banknote.ws/COLLECTION/countries/EUR/GBR/GBR0394.htm"),
+        note: { 
+            en: `2016\'s top 19 banknotes by ${ibnsLink}`, 
+            vi: `Top 19 tờ tiền năm 2017 theo ${ibnsLink}` 
+        },
         new: true,
     }
 );
@@ -153,6 +157,10 @@ slideshowInfo.push(
         ],
         size: "139 \u00D7 73 mm",
         reference: refLink("P-W396", "http://www.banknote.ws/COLLECTION/countries/EUR/GBR/GBRW2018-20.htm"),
+        note: { 
+            en: `2020\'s top 24 banknotes by ${ibnsLink}`, 
+            vi: `Top 24 tờ tiền năm 2020 theo ${ibnsLink}` 
+        },
         new: true,
     }
 );

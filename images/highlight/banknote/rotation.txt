@@ -1,0 +1,11 @@
+# Banknote highlight themes. The page shows them in this order, each for
+# "days" days counted from "start", then begins again from the top.
+# Put # in front of a theme to leave it out. Theme folders added later are
+# appended at the end the next time you run tools/generate-highlight.ps1.
+# To show a single theme, leave only that one without a #.
+
+days: 3
+start: 2026-12-13
+
+paintings
+original

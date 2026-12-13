@@ -30,7 +30,7 @@ const ibnsLink = `<a href="https://www.theibns.org/joomla/index.php?option=com_c
 //#endregion
 
 // Page order, newest first. "|" draws a solid line between banknotes, ":" a dashed one.
-const layout = "16 15 | 14 13 12 11 10 | 9 | 8 7 6 5 4 | 3 | 2 1";
+const layout = "19 18 17 | 16 15 | 14 13 12 11 10 | 9 | 8 7 6 5 4 | 3 | 2 1";
 
 const images = [null];
 const slideshowInfo = [null];
@@ -569,6 +569,122 @@ slideshowInfo.push(
             en: `2021\'s top 20 banknotes by ${ibnsLink}`, 
             vi: `Top 20 tờ tiền năm 2021 theo ${ibnsLink}`
         },
+    }
+);
+//#endregion
+
+//#region 17 - 20 yuan
+images.push([
+    {
+        src: imagePath("2024/2024", "f"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2024/2024", "b"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("20", "20", "Yuan", "Nhân Dân Tệ"),
+        subtitle: {
+            en: "Year Of The Wood Dragon 2024",
+            vi: "Năm Giáp Thìn 2024"
+        },
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        year: "2024",
+        type: {
+            en: comType.en, 
+            vi: comType.vi 
+        },
+        size: "70 \u00D7 145 mm",
+        reference: refLink("P-W920", "https://banknote.ws/COLLECTION/countries/ASI/CIN/CIN-PR/CINW0920.htm"),
+        note: { 
+            en: `2024\'s top 21 banknotes by ${ibnsLink}`, 
+            vi: `Top 21 tờ tiền năm 2024 theo ${ibnsLink}`
+        },
+        new: true,
+    }
+);
+//#endregion
+
+//#region 18 - 20 yuan
+images.push([
+    {
+        src: imagePath("2024/2024", "f"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2024/2024", "b"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("20", "20", "Yuan", "Nhân Dân Tệ"),
+        subtitle: {
+            en: "Year Of The Wood Snake 2025",
+            vi: "Năm Ất Tỵ 2025"
+        },
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        year: "2025",
+        type: {
+            en: comType.en, 
+            vi: comType.vi 
+        },
+        size: "70 \u00D7 145 mm",
+        reference: refLink("P-W921", "https://banknote.ws/COLLECTION/countries/ASI/CIN/CIN-PR/CINW0921.htm"),
+        note: { 
+            en: `2025\'s top 16 banknotes by ${ibnsLink}`, 
+            vi: `Top 16 tờ tiền năm 2025 theo ${ibnsLink}`
+        },
+        new: true,
+    }
+);
+//#endregion
+
+//#region 19 - 20 yuan
+images.push([
+    {
+        src: imagePath("2024/2026", "f"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2024/2026", "b"),
+        alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("20", "20", "Yuan", "Nhân Dân Tệ"),
+        subtitle: {
+            en: "Year Of The Fire Horse 2026",
+            vi: "Năm Bính Ngọ 2026"
+        },
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        year: "2026",
+        type: {
+            en: comType.en, 
+            vi: comType.vi 
+        },
+        size: "70 \u00D7 145 mm",
+        reference: refLink("P-W922", "https://banknote.ws/COLLECTION/countries/ASI/CIN/CIN-PR/CINW0922.htm"),
+        new: true,
     }
 );
 //#endregion

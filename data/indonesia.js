@@ -57,7 +57,6 @@ slideshowInfo.push(
         },
         size: "104 \u00D7 52 mm",
         reference: refLink("P-91", "http://www.banknote.ws/COLLECTION/countries/ASI/INO/INO0091.htm"),
-        new: true
     }
 );
 //#endregion
@@ -88,7 +87,6 @@ slideshowInfo.push(
         },
         size: "104 \u00D7 52 mm",
         reference: refLink("P-92", "http://www.banknote.ws/COLLECTION/countries/ASI/INO/INO0092.htm"),
-        new: true
     }
 );
 //#endregion

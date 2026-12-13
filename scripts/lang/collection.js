@@ -34,7 +34,7 @@ const main_trans = {
         remark_subpara_2: `<span>&#9996;</span> I have a few silver coins and I display them in the highlight section right below.`,
         remark_para_3: `My collection is expanding with banknotes. Right now, I prefer collecting banknotes over coins because they are lighter, neater and have higher value.`,
 
-        last_update: `Last Updated: 24/10/2026`,
+        last_update: `Last Updated: 13/12/2026`,
 
         highlight: `Highlight`,
         banknote: `Banknote`,
@@ -62,7 +62,7 @@ const main_trans = {
         remark_subpara_2: `<span>&#9996;</span> Mình có vài đồng tiền bằng bạc và mình có để ở phần tâm điểm ngay bên dưới.`,
         remark_para_3: `Mình cũng mở rộng bộ sưu tập với tiền giấy. Hiện tại, mình tập trung vào sưu tầm tiền giấy nhiều hơn tiền xu tại vì nó nhẹ, gọn và có giá trị cao hơn.`,
 
-        last_update: `Cập Nhật Lần Cuối: 24/10/2026`,
+        last_update: `Cập Nhật Lần Cuối: 13/12/2026`,
 
         highlight: `Tâm Điểm`,
         banknote: `Tiền Giấy`,
@@ -97,16 +97,37 @@ function toggleLanguage() {
 }
 
 /* ---------------------------------------------------------------
-   Banknote highlight: the theme chosen with tools/generate-highlight.ps1.
-   scripts/highlight.js lists its pictures, in order, with an English
-   and a Vietnamese caption for each (from the theme's captions.txt).
+   Banknote highlight. scripts/highlight.js (made by
+   tools/generate-highlight.ps1) holds every theme in the rotation; the
+   page shows one at a time, taking turns every `days` days from `start`.
+   Everyone sees the same theme on the same day, and nothing has to be
+   run or pushed for it to change.
+   collection.html?theme=<folder name> shows a particular theme instead.
    --------------------------------------------------------------- */
+function currentHighlightTheme() {
+    const themes = highlightThemes.themes;
+    if (!themes.length) return null;
+
+    const asked = new URLSearchParams(window.location.search).get("theme");
+    const named = themes.find(theme => theme.name === asked);
+    if (named) return named;
+
+    // whole days since the start date, counted in UTC so the change happens
+    // at the same moment for every visitor
+    const [year, month, day] = highlightThemes.start.split("-").map(Number);
+    const elapsed = Math.floor((Date.now() - Date.UTC(year, month - 1, day)) / 86400000);
+    const turn = Math.floor(Math.max(0, elapsed) / Math.max(1, highlightThemes.days));
+    return themes[turn % themes.length];
+}
+
 function renderHighlight() {
     const box = document.getElementById("highlight-banknote");
-    if (!box || typeof highlightTheme === "undefined") return;
+    if (!box || typeof highlightThemes === "undefined") return;
+    const theme = currentHighlightTheme();
+    if (!theme) return;
 
     box.innerHTML = "";
-    highlightTheme.tiles.forEach(tile => {
+    theme.tiles.forEach(tile => {
         const caption = document.createElement("div");
         caption.className = "hl-caption";
         caption.innerHTML = tile[currentLang] || tile.en || "";

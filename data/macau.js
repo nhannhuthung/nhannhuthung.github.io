@@ -85,7 +85,7 @@ slideshowInfo.push(
     {
         title: currencyInfo("10", "10", "Patacas", "Pataca"),
         subtitle: {
-            en: "Year Of The Horse 2014",
+            en: "Year Of The Wood Horse 2014",
             vi: "Năm Giáp Ngọ 2014"
         },
         issuer: { 
