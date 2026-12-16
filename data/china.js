@@ -616,12 +616,12 @@ slideshowInfo.push(
 //#region 18 - 20 yuan
 images.push([
     {
-        src: imagePath("2024/2024", "f"),
+        src: imagePath("2024/2025", "f"),
         alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Front", "trước"),
         description: obverse
     },
     {
-        src: imagePath("2024/2024", "b"),
+        src: imagePath("2024/2025", "b"),
         alt: altInfo("20", "Yuan", "Nhân Dân Tệ", "Back", "sau"),
         description: reverse
     }
