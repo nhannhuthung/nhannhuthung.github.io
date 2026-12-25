@@ -81,23 +81,60 @@
     </header>
 
     <h5 class="big-title" id="title" data-i18n="title"></h5>
+    <!-- About me. The text of each bullet is in scripts/lang/about.js. -->
     <div id="about" class="page">
-        <p id="greeting" data-i18n="greeting"></p>
-        <p id="name-intro" data-i18n="name_intro"></p>
-
-        <div class="iframe-container">
-            <iframe width="462" height="256" src="video/howl.gif"></iframe>
-        </div>
-
-        <div class="iframe-container-media">
-            <iframe width="302" height="256" src="video/howl-media.gif"></iframe>
-        </div>
+        <ul class="facts">
+            <li><span data-i18n="given_name"></span></li>
+            <li>
+                <span data-i18n="english_name"></span>
+                <div class="iframe-container">
+                    <iframe width="462" height="256" src="video/howl.gif"></iframe>
+                </div>
+                <div class="iframe-container-media">
+                    <iframe width="302" height="256" src="video/howl-media.gif"></iframe>
+                </div>
+            </li>
+            <li><span data-i18n="nationality"></span></li>
+        </ul>
     </div>
 
-    <div id="math" class="page">
-        <p id="study-intro" data-i18n="study_intro"></p>
-        <p id="math-intro" data-i18n="math_intro"></p>
-        <p id="resume-intro" data-i18n="resume_intro"></p>
+    <!-- Background -->
+    <div id="background" class="page">
+        <ul class="facts">
+            <li>
+                <span data-i18n="master"></span>
+                <ul>
+                    <li><span data-i18n="master_supervisor"></span></li>
+                </ul>
+            </li>
+            <li>
+                <span data-i18n="bachelor"></span>
+                <ul>
+                    <li><span data-i18n="honours_project"></span></li>
+                    <li><span data-i18n="supervisor"></span></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Where to look through my skills and experience, in this order:
+         ResearchGate, GitHub, LinkedIn, then the resume PDF. -->
+    <div id="review" class="page">
+        <ul class="facts">
+            <li>
+                <span data-i18n="review_intro"></span>
+                <nav class="review-links">
+                    <a href="https://www.researchgate.net/profile/Howl-Nhan" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a>
+                    <a href="https://github.com/nhannhuthung" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+                    <a href="https://www.linkedin.com/in/howlnhan/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                    <a href="pdf/resume.pdf" target="_blank" rel="noopener">
+                        <i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span data-i18n="review_resume"></span></a>
+                </nav>
+            </li>
+        </ul>
     </div>
     <script src="scripts/loading.js"></script>
 </body>

@@ -23,8 +23,7 @@ const main_trans = {
         title: `Contact Me`,
         sub_title_1: `Social Media`,
         sentence_1: `I am active on the following platforms. You are welcome to connect with me through any of these channels.`,
-        sub_title_2: `Work`,
-        sentence_2: `For business inquiries, please feel free to contact me through the following platforms.`,
+        // ResearchGate, GitHub, LinkedIn and the resume are on the about page
 
         form_title: `Email Me`,
         form_intro: `I'm happy to take any feedback from you for a better experience in my website.`,
@@ -43,8 +42,6 @@ const main_trans = {
         title: `Liên Hệ Mình`,
         sub_title_1: `Mạng Xã Hội`,
         sentence_1: `Mình hoạt động trên các nền tảng sau. Bạn có thể kết nối với mình qua bất kỳ nền tảng nào trong số này.`,
-        sub_title_2: `Công Việc`,
-        sentence_2: `Đối với các yêu cầu công việc, xin vui lòng liên hệ với mình qua các nền tảng sau.`,
 
         form_title: `Email Mình`,
         form_intro: `Mình rất sẵn lòng tiếp nhận mọi góp ý để mọi người có trải nghiệm trên trang web của mình tốt hơn.`,
@@ -66,6 +63,7 @@ let currentLang = localStorage.getItem('language') || "en"; // Default to Englis
 function toggleLanguage() {
     currentLang = currentLang === "en" ? "vi" : "en"; // Toggle between English and Vietnamese
     localStorage.setItem('language', currentLang); // Save the current language in localStorage
+    updateHeaderTips();   // header hover captions, scripts/theme.js
     
     updatePageLanguage(currentLang);
 }

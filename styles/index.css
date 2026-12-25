@@ -345,8 +345,24 @@ body {
         margin: 0;
     }
 
+    /* Phones: the desktop frame is too wide for a tall screen, so two pieces
+       cut from it (images/background/sunflower-mobile-*.png, with the cut edge
+       faded out) sit in opposite corners: the big sunflowers top right, the
+       leaves and flower bottom left. The middle stays clear for HOWL and the
+       menu. Each piece is sized by the screen's height as well as its width,
+       so on a short phone it shrinks instead of reaching the letters, and
+       it hangs a little past its corner, so the flowers can be large while
+       the part inside the screen stays out of the middle. */
     .menu-box {
-        background-image: none;
+        background-image:
+            linear-gradient(var(--photo-veil), var(--photo-veil)),
+            url(../images/background/sunflower-mobile-top.png),
+            url(../images/background/sunflower-mobile-bottom.png);
+        background-size: auto, min(62vw, 25vh) auto, min(70vw, 28vh) auto;
+        background-size: auto, min(62vw, 25dvh) auto, min(70vw, 28dvh) auto;
+        background-position: center, right -14vw top -4vh, left -10vw bottom -3vh;
+        background-position: center, right -14vw top -4dvh, left -10vw bottom -3dvh;
+        background-repeat: no-repeat;
         display: flex;
     }
 

@@ -165,14 +165,16 @@ img {
 }
 
 /* Compact / Album */
+/* no overflow: hidden here, or the hover captions below would be cut off;
+   the end buttons round their own outer corners instead */
 .view-switch {
     display: inline-flex;
     border: 1px solid var(--rule);
     border-radius: 6px;
-    overflow: hidden;
 }
 
 .view-switch button {
+    position: relative;
     font: inherit;
     font-size: 14px;
     padding: 6px 14px;
@@ -180,6 +182,64 @@ img {
     background: var(--sheet);
     color: var(--ink-soft);
     cursor: pointer;
+}
+
+.view-switch button:first-child { border-radius: 5px 0 0 5px; }
+.view-switch button:last-child  { border-radius: 0 5px 5px 0; }
+
+/* hover caption: "Collapse all" under Compact, "Expand all" under Album
+   (text from fixed_trans in collection-item.js, in data-tip) */
+.view-switch button[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 5;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* the right-hand caption lines up with the button's right edge,
+   so it never runs past the side of the page */
+.view-switch button:last-child[data-tip]::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-4px);
+}
+
+/* only where there is a real hover (and for keyboard focus), so a tap on
+   a phone doesn't leave a caption stuck on screen */
+@media (hover: hover) {
+    .view-switch button:hover::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    .view-switch button:last-child:hover::after {
+        transform: translateY(0);
+    }
+}
+
+.view-switch button:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.view-switch button:last-child:focus-visible::after {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view-switch button[data-tip]::after {
+        transition: opacity 0.15s ease;
+    }
 }
 
 .view-switch button + button {

@@ -15,6 +15,9 @@ const fixed_trans = {
         // banknote list
         compact: `Compact`,
         album: `Album`,
+        // the caption shown when hovering each of those buttons
+        compact_tip: `Collapse all`,
+        album_tip: `Expand all`,
         banknote_one: `banknote`,
         banknote_many: `banknotes`,
         col_no: `No.`,
@@ -43,6 +46,8 @@ const fixed_trans = {
 
         compact: `Gọn`,
         album: `Album`,
+        compact_tip: `Thu gọn tất cả`,
+        album_tip: `Mở rộng tất cả`,
         banknote_one: `tờ tiền`,
         banknote_many: `tờ tiền`,
         col_no: `Số`,
@@ -107,6 +112,11 @@ function updatePageLanguage(currentLang) {
         { selector: "lang-toggle", key: "lang_toggle"},
         { selector: "view-compact", key: "compact" },
         { selector: "view-album", key: "album" },
+        { selector: "view-compact", key: "compact_tip", attr: "data-tip" },
+        { selector: "view-album", key: "album_tip", attr: "data-tip" },
+        // screen readers hear the same caption as the hover label
+        { selector: "view-compact", key: "compact_tip", attr: "aria-description" },
+        { selector: "view-album", key: "album_tip", attr: "aria-description" },
         { selector: "col-no", key: "col_no" },
         { selector: "col-photos", key: "col_photos" },
         { selector: "col-note", key: "col_note" },
@@ -146,6 +156,7 @@ function updatePageHeading(currentLang) {
 function toggleLanguage() {
     currentLang = currentLang === "en" ? "vi" : "en";
     localStorage.setItem("language", currentLang);
+    updateHeaderTips();   // header hover captions, scripts/theme.js
 
     updatePageLanguage(currentLang);
     updatePageHeading(currentLang);
@@ -523,11 +534,58 @@ function initNotes() {
 //--// banknote list //--//
 
 
+// On a computer with a mouse, hovering a continent in the sidebar opens its
+// countries, one continent at a time, and leaving the sidebar closes it again.
+// Phones and the mobile menu keep opening them by tapping.
+const SIDEBAR_OPEN_DELAY = 120;    // ms the pointer rests on a continent before it opens
+const SIDEBAR_CLOSE_DELAY = 300;   // ms after leaving the sidebar before it closes
+
+function sidebarCanHover() {
+    return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+// open one continent's list in the desktop sidebar and close the rest (null closes all)
+function openSidebarRegion(group) {
+    const sidebar = document.getElementById("SideBar");
+    if (!sidebar) return;
+    sidebar.querySelectorAll(".region-group > ul").forEach(list => {
+        list.style.maxHeight = list.parentElement === group ? (list.scrollHeight + 10) + "px" : null;
+    });
+}
+
+function initSidebarHover() {
+    const sidebar = document.getElementById("SideBar");
+    if (!sidebar || !sidebarCanHover()) return;
+    let openTimer = null;
+    let closeTimer = null;
+
+    // listened for on the sidebar itself, which stays when the language
+    // change rebuilds the continents inside it
+    sidebar.addEventListener("mouseover", event => {
+        const group = event.target.closest(".region-group");
+        if (!group) return;
+        clearTimeout(closeTimer);
+        clearTimeout(openTimer);
+        if (group.querySelector("ul").style.maxHeight) return;   // already open
+        openTimer = setTimeout(() => openSidebarRegion(group), SIDEBAR_OPEN_DELAY);
+    });
+    sidebar.addEventListener("mouseleave", () => {
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(() => openSidebarRegion(null), SIDEBAR_CLOSE_DELAY);
+    });
+}
+
 // expand the box of each category in the side bar of the collection (different box has different height)
 function toggleCategories(id) {
     // Select all elements with the matching ID across both sidebars
     const categoryLists = document.querySelectorAll(`[id="${id}"]`);
     categoryLists.forEach(categoryList => {
+        // in the desktop sidebar hovering has already opened it, so a click
+        // keeps it open rather than closing it again
+        if (sidebarCanHover() && categoryList.closest("#SideBar")) {
+            openSidebarRegion(categoryList.parentElement);
+            return;
+        }
         if (categoryList.style.maxHeight) {
             categoryList.style.maxHeight = null;
         } else {
@@ -700,6 +758,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updatePageHeading(currentLang);
     insertSidebarHTML('SideBar');
     insertSidebarHTML('SideBarCollection');
+    initSidebarHover();
     createNavigationButtons();
     initNotes();
     initCountrySwipe();

@@ -21,19 +21,39 @@ const fixed_trans = {
 const main_trans = {
     en: {
         title: `About Me`,
-        greeting: `Hello! 🦉`,
-        name_intro: `My name is Hưng. If you are unfamiliar with that name, please call me Howl. The name comes from the movie - Howl's Moving Castle.`,
-        study_intro: `I am Vietnamese and currently studying in Canada. My background is in Applied Mathematics. I finished my first bachelor and I'm pursuing a new journey. New but old, old but new!!!`,
-        math_intro: `If you are wondering what am I studying in math, you can browse around <a href="https://www.researchgate.net/profile/Howl-Nhan?ev=hdr_xprf" target="_blank">here</a> and <a href="pdf/math/honours-project.pdf" target="_blank">here</a>.`,
-        resume_intro: `Here is my resume in case you are curious: <a href="pdf/resume.pdf" class="fa fa-file-pdf-o" target="_blank"></a> 07/09/2026.`
+
+        // first block: about me (the pronunciation is Southern Vietnamese, in IPA)
+        given_name: `<strong>Given Name:</strong> Nhan Nhựt Hưng <span class="ipa" lang="vi-fonipa">/ɲaːŋ˧˧ ɲɨk̚˨˩˨ hɨŋ˧˧/</span>`,
+        english_name: `<strong>English Name:</strong> Howl Nhan <span class="ipa" lang="en-fonipa">/haʊl njɑːn/</span> (from <em>Howl's Moving Castle</em>)`,
+        nationality: `<strong>Nationality:</strong> Vietnamese`,
+
+        // second block: background
+        master: `<strong>Master of Science:</strong> Mathematics at Carleton University`,
+        master_supervisor: `Supervisor: Emmanuel Lorin`,
+        bachelor: `<strong>Bachelor of Mathematics Honours:</strong> Concentration in Applied Analysis at Carleton University`,
+        honours_project: `Honours Project: <a href="pdf/math/honours-project.pdf" target="_blank" rel="noopener">Madelung's Fluid: The Bridge between Nonlinear Schrödinger and Korteweg-de Vries Equations</a>`,
+        supervisor: `Supervisor: Dave Amundsen`,
+
+        // links for looking through my skills and experience (moved from the contact page)
+        review_intro: `Here is more about my skills and experience on the following sites:`,
+        review_resume: `Resume`,   // the button's PDF icon already says it is a PDF
     },
     vi: {
         title: `Bản Thân`,
-        greeting: `Xin chào! 🦉`,
-        name_intro: `Tên mình là Hưng. Mình có tên tiếng Anh là Howl và mình lấy tên này trong bộ phim - Lâu Đài Bay Của Pháp Sư Howl.`,
-        study_intro: `Mình là người Việt Nam và hiện đang du học tại Canada. Chuyên ngành của mình là Toán Ứng Dụng. Mình đã tốt nghiệp với bằng cử nhân đầu tiên và mình đang theo đuổi một hình trình mới. Mới mà cũ, cũ mà mới!!!`,
-        math_intro: `Nếu bạn thắc mắc mình đang học gì về toán, bạn có thể xem ở <a href="https://www.researchgate.net/profile/Howl-Nhan?ev=hdr_xprf" target="_blank">đây</a> và <a href="pdf/math/honours-project.pdf" target="_blank">đây</a>.`,
-        resume_intro: `Đây là sơ yếu lý lịch về mình đề phòng bạn thắc mắc: <a href="pdf/resume.pdf" class="fa fa-file-pdf-o" target="_blank"></a> 07/09/2026.`
+
+        given_name: `<strong>Tên Khai Sinh:</strong> Nhan Nhựt Hưng `,
+        // how Vietnamese speakers say it ("Hao Nhan"), in the same Southern IPA as the given name
+        english_name: `<strong>Tên Tiếng Anh:</strong> Howl Nhan <span class="ipa" lang="vi-fonipa">/haːw˧˧ ɲaːŋ˧˧/</span> (từ phim <em>Lâu Đài Bay Của Pháp Sư Howl</em>)`,
+        nationality: `<strong>Quốc Tịch:</strong> Việt Nam`,
+
+        master: `<strong>Thạc Sĩ Khoa Học:</strong> Toán học tại Đại học Carleton`,
+        master_supervisor: `Giảng Viên Hướng Dẫn: Emmanuel Lorin`,
+        bachelor: `<strong>Cử Nhân Toán Học (Danh Dự):</strong> chuyên ngành Giải Tích Ứng Dụng tại Đại học Carleton`,
+        honours_project: `Khóa Luận Danh Dự: <a href="pdf/math/honours-project.pdf" target="_blank" rel="noopener">Madelung's Fluid: The Bridge between Nonlinear Schrödinger and Korteweg-de Vries Equations</a>`,
+        supervisor: `Giảng Viên Hướng Dẫn: Dave Amundsen`,
+
+        review_intro: `Bạn có thể xem qua kỹ năng và kinh nghiệm của mình trên các trang sau:`,
+        review_resume: `Sơ yếu lý lịch`,
     }
 };
 
@@ -42,6 +62,7 @@ let currentLang = localStorage.getItem('language') || "en"; // Default to Englis
 function toggleLanguage() {
     currentLang = currentLang === "en" ? "vi" : "en"; // Toggle between English and Vietnamese
     localStorage.setItem('language', currentLang); // Save the current language in localStorage
+    updateHeaderTips();   // header hover captions, scripts/theme.js
     
     updatePageLanguage(currentLang);
 }

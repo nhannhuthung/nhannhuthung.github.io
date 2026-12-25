@@ -38,8 +38,7 @@
     text-align: center;
 }
 
-#media,
-#work {
+#media {
     position: static;
     display: block;
     height: auto;
@@ -56,8 +55,7 @@
     margin: 0 0 14px;
 }
 
-#media b,
-#work b {
+#media b {
     display: block;
     max-width: 620px;
     margin: 0 auto 20px;
@@ -68,15 +66,14 @@
     font-style: italic;
 }
 
-#media nav,
-#work nav {
+#media nav {
     position: static;
     display: flex;
     justify-content: center;
     gap: 6px;
 }
 
-/* ---- social / work icons ---- */
+/* ---- social icons ---- */
 .fa:not(.fa-bars) {
     padding: 14px;
     font-size: 30px;
@@ -90,11 +87,6 @@
 
 #media .fa:not(.fa-bars):hover {
     color: var(--a5);
-    transform: translateY(-3px);
-}
-
-#work .fa:not(.fa-bars):hover {
-    color: var(--a4);
     transform: translateY(-3px);
 }
 
@@ -224,7 +216,6 @@
     }
 
     #media b,
-    #work b,
     #contact-form-section #form-intro,
     .contact-form label {
         font-size: 16px;

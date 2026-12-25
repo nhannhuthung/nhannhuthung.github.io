@@ -51,12 +51,43 @@
   box-shadow: 0 1px 4px var(--shadow);
 }
 
-#about p,
-#math p,
-#math text {
+.facts {
   color: var(--ink);
   font-size: 18px;
   line-height: 1.75;
+}
+
+/* bullet points in the About and Background blocks */
+.facts {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.facts li {
+  margin: 4px 0;
+}
+
+.facts li::marker {
+  color: var(--nav-accent);
+}
+
+/* the honours project and supervisor, under the bachelor's degree */
+.facts ul {
+  margin: 2px 0;
+  padding-left: 1.3em;
+  list-style: circle;
+}
+
+.facts strong {
+  font-weight: 600;
+}
+
+/* the pronunciation after my name, in IPA; Segoe UI has the tone letters */
+.ipa {
+  margin-left: 6px;
+  color: var(--ink-soft);
+  font-family: 'Segoe UI', 'Charis SIL', 'Doulos SIL', 'Lucida Sans Unicode', sans-serif;
+  white-space: nowrap;
 }
 
 #first-paper-1,
@@ -66,17 +97,14 @@
   margin: 0;
 }
 
-#math-intro a,
-#resume-intro a,
-#name-intro a {
+.facts a {
   color: var(--a5);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
-#math-intro a:hover,
-#resume-intro a:hover,
-#name-intro a:hover {
+.facts a:hover,
+.facts a:focus-visible {
   color: var(--a1);
 }
 
@@ -104,7 +132,75 @@ iframe {
   margin-top: 18px;
 }
 
+/* ---- skills & experience: ResearchGate, GitHub, LinkedIn, resume ----
+   Each link is a labelled button (icon + name) so the four read as one
+   even set: one row on wide screens, a 2 x 2 grid on phones. The icons
+   are Font Awesome 6, so the .fa rule at the top (Font Awesome 4) does
+   not touch them. */
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.review-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* every icon gets the same box, so the labels line up whatever the logo's shape */
+.review-links a i {
+  width: 1.25em;
+  font-size: 20px;
+  text-align: center;
+  color: var(--a5);
+  transition: color 0.2s ease;
+}
+
+.review-links a:hover,
+.review-links a:focus-visible {
+  border-color: var(--a5);
+  transform: translateY(-2px);
+}
+
+.review-links a:hover i,
+.review-links a:focus-visible i {
+  color: var(--a1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-links a {
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .review-links a:hover,
+  .review-links a:focus-visible {
+    transform: none;
+  }
+}
+
 @media (max-width: 700px) {
+  .review-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .review-links a {
+    font-size: 15px;
+    padding: 9px 12px;
+  }
+
   #header-nav {
     z-index: 1000;
     background-color: var(--sheet);
@@ -130,9 +226,7 @@ iframe {
     margin-top: 18px;
   }
 
-  #about p,
-  #math p,
-  #math text,
+  .facts,
   #first-paper-1,
   #first-paper-2,
   #second-paper {

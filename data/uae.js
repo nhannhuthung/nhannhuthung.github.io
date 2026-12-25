@@ -25,20 +25,52 @@ const standardType = { en: "Circulating Standard Banknote", vi: "Tiền Tiêu Ch
 //#endregion
 
 // Page order, newest first. "|" draws a solid line between banknotes, ":" a dashed one.
-const layout = "2 1";
+const layout = "3 2 | 1";
 
 const images = [null];
 const slideshowInfo = [null];
 
-//#region 1 - 5 dirham
+//#region 1 - 10 dirham
 images.push([
     {
-        src: imagePath("3/5-dirham", "f"),
+        src: imagePath("2003-2018/10-dirham", "f"),
+        alt: altInfo("10", "Dirhams", "Dirham", "Front", "trước"),
+        description: obverse
+    },
+    {
+        src: imagePath("2003-2018/10-dirham", "b"),
+        alt: altInfo("10", "Dirhams", "Dirham", "Back", "sau"),
+        description: reverse
+    }
+]);
+slideshowInfo.push(
+    {
+        title: currencyInfo("10", "10", "Dirhams", "Dirham"),
+        issuer: { 
+            en: issuer.en, 
+            vi: issuer.vi 
+        },
+        year: "1438 (2017)",
+        type: { 
+            en: standardType.en, 
+            vi: standardType.vi 
+        },
+        size: "147 \u00D7 62 mm",
+        reference: refLink("P-27 2017", "https://banknote.ws/COLLECTION/countries/ASI/UAE/UAE0027.htm#2017"),
+        new: true,
+    }
+);
+//#endregion
+
+//#region 2 - 5 dirham
+images.push([
+    {
+        src: imagePath("2021/5-dirham", "f"),
         alt: altInfo("5", "Dirhams", "Dirham", "Front", "trước"),
         description: obverse
     },
     {
-        src: imagePath("3/5-dirham", "b"),
+        src: imagePath("2021/5-dirham", "b"),
         alt: altInfo("5", "Dirhams", "Dirham", "Back", "sau"),
         description: reverse
     }
@@ -61,15 +93,15 @@ slideshowInfo.push(
 );
 //#endregion
 
-//#region 2 - 10 dirham
+//#region 3 - 10 dirham
 images.push([
     {
-        src: imagePath("3/10-dirham", "f"),
+        src: imagePath("2021/10-dirham", "f"),
         alt: altInfo("10", "Dirhams", "Dirham", "Front", "trước"),
         description: obverse
     },
     {
-        src: imagePath("3/10-dirham", "b"),
+        src: imagePath("2021/10-dirham", "b"),
         alt: altInfo("10", "Dirhams", "Dirham", "Back", "sau"),
         description: reverse
     }

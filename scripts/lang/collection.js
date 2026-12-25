@@ -88,6 +88,7 @@ let currentLang = localStorage.getItem('language') || "en"; // Default to Englis
 function toggleLanguage() {
     currentLang = currentLang === "en" ? "vi" : "en"; // Toggle between English and Vietnamese
     localStorage.setItem('language', currentLang); // Save the current language in localStorage
+    updateHeaderTips();   // header hover captions, scripts/theme.js
     
     updatePageLanguage(currentLang);
 

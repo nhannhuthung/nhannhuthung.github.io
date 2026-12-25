@@ -222,6 +222,83 @@ header {
     color: var(--nav-accent);
 }
 
+/* ---- hover captions for the header controls ----
+   "Chuyển sang tiếng Việt" / "Switch to dark mode" / "Search" and so on,
+   from each control's data-tip (set by updateHeaderTips in scripts/theme.js).
+   Same small dark label as the Compact / Album captions on country pages. */
+#lang-toggle[data-tip],
+#theme-toggle[data-tip],
+.search-button[data-tip] {
+    position: relative;
+}
+
+#lang-toggle[data-tip]::after,
+#theme-toggle[data-tip]::after,
+.search-button[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    z-index: 1100;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-transform: none;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* the search icon sits at the right edge, so its caption lines up with the
+   icon's right side instead of running past the edge of the screen */
+.search-button[data-tip]::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-4px);
+}
+
+/* only where there is a real hover (and for keyboard focus), so a tap on a
+   phone doesn't leave a caption stuck on screen */
+@media (hover: hover) {
+    #lang-toggle:hover::after,
+    #theme-toggle:hover::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    .search-button:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#lang-toggle:focus-visible::after,
+#theme-toggle:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.search-button:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #lang-toggle[data-tip]::after,
+    #theme-toggle[data-tip]::after,
+    .search-button[data-tip]::after {
+        transition: opacity 0.15s ease;
+    }
+}
+
 .suggestions-box {
     background-color: var(--sheet);
     border: 1px solid var(--rule);
